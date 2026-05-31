@@ -1,0 +1,36 @@
+spec_version: "0.1.0"
+name: sleepless-agent
+version: 0.1.2
+description: >
+  A 24/7 AgentOS that maximises Claude Code Pro usage while you sleep. It runs
+  as a persistent daemon, accepts task submissions via Slack or CLI, orchestrates
+  a multi-agent planner/worker/evaluator pipeline using the Claude Code Python
+  Agent SDK, manages isolated per-task workspaces, auto-generates exploratory
+  tasks during idle windows, and commits results + opens PRs automatically.
+author: context-machine-lab
+license: MIT
+
+model:
+  preferred: anthropic:claude-sonnet-4-5-20250929
+  constraints:
+    max_tokens: 8192
+
+skills:
+  - task-queue         # SQLite-backed persistent task management
+  - slack-interface    # Submit tasks & query status via Slack commands
+  - multi-agent-workflow  # Planner → Worker → Evaluator pipeline
+  - auto-task-generator   # Idle-time autonomous task brainstorming
+  - git-manager        # Auto-commit results and open GitHub PRs
+  - workspace-isolation   # Per-task sandboxed working directories
+
+runtime:
+  max_turns: 30
+  timeout: 1800
+
+compliance:
+  risk_tier: standard
+  supervision:
+    human_in_the_loop: destructive
+    kill_switch: true
+  recordkeeping:
+    audit_logging: true
